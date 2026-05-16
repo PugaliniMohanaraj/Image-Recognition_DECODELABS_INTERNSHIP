@@ -2,15 +2,13 @@
 
 Welcome to the AI Industrial Training Kit: Document Intelligence Project! We have upgraded this project from a simple Python CLI script into a full-fledged, Ultra-Premium Web Application using Flask, OpenCV, Pytesseract, and modern web technologies.
 
-## 📁 Folder Structure
+## Folder Structure
 ```text
 project_folder/
 │── app.py                 # The Flask backend API server
 │── ocr_engine.py          # Our isolated Computer Vision & OCR logic module
 │── index.html             # The Ultra-Premium HTML frontend
 │── style.css              # Custom styling (Glassmorphism, Animations, Dark Mode)
-│── Run_Backend.bat        # Easy 1-click startup script for Windows users
-│── sample.png             # A sample document image to test the OCR
 │── README.md              # This documentation file
 │── uploads/               # Temporary storage for processed images
 ```
