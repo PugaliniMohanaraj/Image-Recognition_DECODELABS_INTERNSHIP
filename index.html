@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Document Reader - Ultra Premium</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="url(#logo-gradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00f2fe" />
+                            <stop offset="100%" stop-color="#f093fb" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                <span>Nexus<span class="logo-highlight">OCR</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+            </ul>
+            <div class="nav-profile">
+                <div class="profile-pic">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="bg-mesh"></div>
+    
+    <div class="container">
+        <header>
+            <div class="badge">Next-Gen OCR Engine</div>
+            <h1>AI Document <span class="gradient-text">Intelligence</span></h1>
+            <p>Upload any document image to instantly extract text using state-of-the-art computer vision and neural networks.</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="drop-zone" id="drop-zone">
+                    <div class="drop-icon">
+                        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <span class="drop-zone__prompt">Drag & drop your document<br><span class="highlight">or browse files</span></span>
+                    <input type="file" name="image" id="file-input" class="drop-zone__input" accept="image/*">
+                </div>
+            </div>
+
+            <div class="loader-container" id="loading" style="display: none;">
+                <div class="scanning-bar"></div>
+                <p>Analyzing Image Data...</p>
+            </div>
+
+            <div class="results" id="results" style="display: none;">
+                <div class="result-card text-card">
+                    <div class="card-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f093fb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        <h2>Extracted Data</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="mac-window">
+                            <div class="mac-header">
+                                <div class="mac-btn mac-close"></div>
+                                <div class="mac-btn mac-min"></div>
+                                <div class="mac-btn mac-max"></div>
+                            </div>
+                            <div class="text-output" id="text-output"></div>
+                        </div>
+                        <div class="button-group">
+                            <button class="copy-btn" id="copy-btn" onclick="copyText()">Copy Output</button>
+                            <button class="copy-btn secondary-btn" id="download-btn" onclick="downloadText()" style="display: none;">Download .txt</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="result-card image-card">
+                    <div class="card-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        <h2>Vision Analysis</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="subtitle">See how the AI pre-processes your document for maximum accuracy.</p>
+                        <div class="image-comparison">
+                            <div class="image-wrapper">
+                                <span>1. Original Upload</span>
+                                <img id="original-image" src="" alt="Original Image">
+                            </div>
+                            <div class="image-wrapper">
+                                <span>2. AI Binarized Mask</span>
+                                <img id="processed-image" src="" alt="Processed Image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 NexusOCR Technologies. Built for Enterprise Document Intelligence.</p>
+            <div class="footer-links">
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+                <a href="#">Contact</a>
+            </div>
+        </footer>
+    </div>
+
+    </div>
+
+    <script>
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+        const textOutput = document.getElementById('text-output');
+        const processedImage = document.getElementById('processed-image');
+        let rawText = "";
+
+        // Handle clicking to open file dialog
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        // Handle drag and drop styling
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drop-zone--over');
+        });
+
+        ['dragleave', 'dragend'].forEach(type => {
+            dropZone.addEventListener(type, (e) => {
+                dropZone.classList.remove('drop-zone--over');
+            });
+        });
+
+        // Handle file drop
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                handleUpload(e.dataTransfer.files[0]);
+            }
+            dropZone.classList.remove('drop-zone--over');
+        });
+
+        // Handle file selection
+        fileInput.addEventListener('change', (e) => {
+            if (fileInput.files.length) {
+                handleUpload(fileInput.files[0]);
+            }
+        });
+
+        function handleUpload(file) {
+            // UI Reset
+            results.style.display = 'none';
+            loading.style.display = 'flex';
+            textOutput.innerText = '';
+            
+            // Set original image preview instantly
+            const originalImage = document.getElementById('original-image');
+            originalImage.src = URL.createObjectURL(file);
+            
+            const formData = new FormData();
+            formData.append('image', file);
+
+            // Fetch directly from the locally running Flask backend
+            fetch('http://127.0.0.1:5000/upload', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                loading.style.display = 'none';
+                results.style.display = 'grid';
+                
+                if(data.error) {
+                    textOutput.innerHTML = `<span class="error">${data.error}</span>`;
+                } else {
+                    rawText = data.text;
+                    if (data.text) {
+                        document.getElementById('download-btn').style.display = 'inline-block';
+                    }
+                    textOutput.innerHTML = data.text ? data.text.replace(/\n/g, '<br>') : '<em>No text found</em>';
+                    if (data.processed_image_b64) {
+                        processedImage.src = `data:image/png;base64,${data.processed_image_b64}`;
+                    }
+                }
+            })
+            .catch(error => {
+                loading.style.display = 'none';
+                results.style.display = 'block';
+                textOutput.innerHTML = `<span class="error">⚠️ Could not connect to the Backend API. Make sure 'app.py' is running!</span>`;
+                console.error('Error:', error);
+            });
+        }
+
+        function copyText() {
+            if (!rawText) return;
+            navigator.clipboard.writeText(rawText).then(() => {
+                const btn = document.getElementById('copy-btn');
+                btn.innerText = "Copied!";
+                btn.classList.add("copied");
+                setTimeout(() => {
+                    btn.innerText = "Copy Output";
+                    btn.classList.remove("copied");
+                }, 2000);
+            });
+        }
+
+        function downloadText() {
+            if (!rawText) return;
+            const blob = new Blob([rawText], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'extracted_text.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
